@@ -438,9 +438,13 @@ const CRENEAUX = ["8h – 10h","10h – 12h","12h – 14h","14h – 16h","16h �
    ===================================================================== */
 const configured = !CONFIG.supabaseUrl.startsWith("VOTRE_");
 let sb = null;
-if (configured) {
-  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-  sb = createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+// Sans internet au démarrage, seul ecranHorsLigne() s'affiche : surtout pas le mode démo, qui ferait croire qu'une demande est partie.
+let horsLigne = configured && !navigator.onLine, demarre = false;
+if (configured && !horsLigne) {
+  try {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    sb = createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey);
+  } catch (e) { console.error(e); horsLigne = true; }
 }
 
 const LS = "domiclean.demo";
@@ -452,7 +456,9 @@ const demo = {
 const store = {
   async user(){
     if (!sb) return demo.read().user;
-    const { data } = await sb.auth.getUser();
+    const { data, error } = await sb.auth.getUser();
+    // Base injoignable à l'ouverture : on le dit, plutôt que d'afficher le client comme déconnecté.
+    if (!demarre && error?.name === "AuthRetryableFetchError") horsLigne = true;
     return data?.user ? { email:data.user.email, prenom:data.user.user_metadata?.prenom || "" } : null;
   },
   async signIn(email){
@@ -898,6 +904,17 @@ function besoinConnexion(phrase){
     ${liensLegaux()}`;
 }
 
+/* ---- Sans connexion internet ---- */
+function ecranHorsLigne(){
+  return `<h1 style="margin:10px 0 8px">Pas de connexion internet</h1>
+    <p class="muted" style="margin-bottom:18px">Vos demandes, vos devis et vos factures s'afficheront dès que la connexion sera revenue.</p>
+    <div class="card">
+      <button class="btn" data-recharger>Réessayer</button>
+      <p class="small" style="margin:18px 0 10px">Besoin de nous joindre maintenant&nbsp;?</p>
+      <a class="btn ghost" href="tel:${CONFIG.telephone.replace(/\s/g, "")}">${esc(CONFIG.telephone)}</a>
+    </div>`;
+}
+
 const liensLegaux = () => `<div class="liens">
   <a href="${CONFIG.site}" target="_blank" rel="noopener">Site</a>
   <a href="${CONFIG.cgv}" target="_blank" rel="noopener">CGV</a>
@@ -914,7 +931,7 @@ async function render(){
   const route = location.hash.replace("#", "") || "/accueil";
   const aSigner = route.startsWith("/signer/") ? route.slice(8) : null;
   if (route === "/compte" && state.user && sb) state.docs = await store.listDocs();
-  view.innerHTML = aSigner ? ecranSignature(aSigner) : (ROUTES[route] || ecranAccueil)();
+  view.innerHTML = horsLigne ? ecranHorsLigne() : aSigner ? ecranSignature(aSigner) : (ROUTES[route] || ecranAccueil)();
   document.querySelectorAll(".tabbar a").forEach(a => {
     if (a.getAttribute("href") === "#" + (aSigner ? "/suivi" : route)) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
@@ -928,10 +945,11 @@ addEventListener("hashchange", render);
    6. INTERACTIONS
    ===================================================================== */
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-svc],[data-creneau],[data-next],[data-back],[data-go],[data-appel],[data-login],[data-logout],[data-report],[data-annuler],[data-signer],[data-sig-effacer],[data-doc],[data-q],[data-client]");
+  const t = e.target.closest("[data-svc],[data-creneau],[data-next],[data-back],[data-go],[data-appel],[data-login],[data-logout],[data-report],[data-annuler],[data-signer],[data-sig-effacer],[data-doc],[data-q],[data-client],[data-recharger]");
   if (!t) return;
   const b = state.b;
 
+  if (t.hasAttribute("data-recharger")) return location.reload();
   if (t.dataset.go){ location.hash = t.dataset.go; return; }
   if (t.hasAttribute("data-appel")){ location.href = "tel:" + CONFIG.telephone.replace(/\s/g, ""); return; }
 
@@ -1091,9 +1109,12 @@ document.addEventListener("change", e => {
    7. DÉMARRAGE
    ===================================================================== */
 if (sb) sb.auth.onAuthStateChange(async () => { await refresh(); render(); });
-await refresh();
+if (!horsLigne) await refresh();
+demarre = true;
 await render();
-if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if (horsLigne) addEventListener("online", () => location.reload());
+// La page est déjà chargée quand on arrive ici : attendre l'événement « load » n'activerait jamais le mode hors connexion.
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
 </body>
 </html>

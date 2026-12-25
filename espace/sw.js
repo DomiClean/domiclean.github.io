@@ -25,19 +25,26 @@ self.addEventListener("activate", e => {
   );
 });
 
+// La copie est prise tout de suite : une fois la réponse lue par la page, elle n'est plus copiable.
+function garder(cle, reponse) {
+  const copie = reponse.clone();
+  caches.open(CACHE).then(c => c.put(cle, copie));
+}
+
 self.addEventListener("fetch", e => {
   const req = e.request;
-  if (req.method !== "GET") return;
-
   const url = new URL(req.url);
-  // Données et authentification : réseau uniquement.
-  if (url.hostname.includes("supabase") || url.pathname.includes("/auth/")) return;
+  // Tout ce qui vient d'ailleurs (données et connexion Supabase, police) : réseau uniquement, jamais gardé ici.
+  if (req.method !== "GET" || url.origin !== location.origin) return;
 
-  // Navigation : réseau d'abord, coquille en secours si hors ligne.
+  // Navigation : réseau d'abord, coquille en secours si hors ligne. Une page d'erreur ne remplace jamais la coquille.
   if (req.mode === "navigate") {
     e.respondWith(
       fetch(req)
-        .then(r => { caches.open(CACHE).then(c => c.put("./index.html", r.clone())); return r; })
+        .then(r => {
+          if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) garder("./index.html", r);
+          return r;
+        })
         .catch(() => caches.match("./index.html"))
     );
     return;
@@ -47,7 +54,7 @@ self.addEventListener("fetch", e => {
   e.respondWith(
     caches.match(req).then(hit => {
       const reseau = fetch(req).then(r => {
-        if (r.ok && url.origin === location.origin) caches.open(CACHE).then(c => c.put(req, r.clone()));
+        if (r.ok) garder(req, r);
         return r;
       }).catch(() => hit);
       return hit || reseau;

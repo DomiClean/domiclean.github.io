@@ -1,13 +1,13 @@
 {
-  "name": "Domi Clean — votre espace",
+  "name": "Espace client Domi Clean",
   "short_name": "Domi Clean",
-  "description": "Réservez votre ménage ou votre aide à domicile et suivez vos interventions.",
+  "description": "Demandez un devis, suivez vos interventions et retrouvez vos factures.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F1F5F3",
-  "theme_color": "#F1F5F3",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "lang": "fr",
   "dir": "ltr",
   "categories": ["lifestyle", "productivity"],
@@ -18,15 +18,15 @@
   ],
   "shortcuts": [
     {
-      "name": "Réserver une intervention",
-      "short_name": "Réserver",
-      "url": "./index.html#/reserver",
+      "name": "Demander un devis",
+      "short_name": "Devis",
+      "url": "./index.html#/demande",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Mes interventions",
-      "short_name": "Mes RDV",
-      "url": "./index.html#/rdv",
+      "name": "Suivre mes demandes",
+      "short_name": "Suivi",
+      "url": "./index.html#/suivi",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ]

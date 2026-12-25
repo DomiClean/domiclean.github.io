@@ -2,11 +2,13 @@
    Met en cache la coquille de l'application. Les données (Supabase) passent
    toujours par le réseau : on ne sert jamais une facture périmée depuis le cache. */
 
-const CACHE = "domiclean-v1";
+// À chaque changement du logo ou des icônes, augmentez ce numéro : les téléphones déjà installés se mettront à jour.
+const CACHE = "domiclean-v2";
 const SHELL = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
+  "./icons/logo.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];

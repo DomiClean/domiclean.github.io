@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Domi Clean — votre espace</title>
+<title>Espace client Domi Clean</title>
 <meta name="description" content="Demandez un devis, suivez vos interventions et retrouvez vos factures. Île-de-France.">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#F1F5F3">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Domi Clean">
@@ -14,166 +14,240 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
-   COULEURS — remplacez ces six valeurs par celles du :root de votre site
-   pour que l'app soit au même vert / bleu que domiclean.github.io
+   COULEURS : les mêmes que celles du site (bloc :root de style.css, à la racine).
+   Si vous changez une couleur là-bas, reportez-la ici.
    ===================================================================== */
 :root{
-  --accent:#1F6F5C;        /* couleur principale des boutons */
-  --accent-deep:#0E3F34;   /* variante foncée, survol */
-  --soft:#DCEDE6;          /* fond des éléments sélectionnés */
-  --paper:#F1F5F3;         /* fond de l'application */
-  --ink:#10242C;           /* texte principal */
-  --ink-2:#556D75;         /* texte secondaire */
+  color-scheme:light;
+  --accent:#1463b3;        /* couleur principale des boutons */
+  --accent-deep:#0e4a87;   /* variante foncée, survol */
+  --soft:#eef5fb;          /* fond des éléments sélectionnés */
+  --paper:#ffffff;         /* fond de l'application */
+  --ink:#1b2a38;           /* texte principal */
+  --ink-2:#4a5b6a;         /* texte secondaire */
 
-  --card:#FFFFFF;
-  --line:#DBE5E2;
-  --amber:#B87333;
-  --amber-soft:#F6E7D6;
-  --rouge:#9C3B2E;
-  --rouge-soft:#F7E7E5;
-  --shadow:0 1px 2px rgba(16,36,44,.06), 0 8px 24px -12px rgba(16,36,44,.18);
+  --card:#ffffff;
+  --line:#d5dfe8;
+  --champ:#7a8c9d;         /* contour des champs et des cases */
+  --vert:#3d7300;
+  --vert-soft:#eef6e4;
+  --amber:#7d4e00;
+  --amber-soft:#fcf1dc;
+  --rouge:#a32a1c;
+  --rouge-soft:#fbebe9;
+  --rayon:6px;
   --tab-h:66px;
-  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Fira Sans","Segoe UI",system-ui,sans-serif;
+  --body:"Fira Sans","Segoe UI",system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
-h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.15}
-h1{font-size:1.6rem}
-h2{font-size:1.05rem}
-h3{font-size:1rem;letter-spacing:-.01em}
-p{margin:0 0 .75rem}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;overscroll-behavior-y:none}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:1.25}
+h1{font-size:1.625rem;letter-spacing:-.01em;line-height:1.2;text-wrap:balance}
+h2{font-size:1.25rem}
+h3{font-size:1.125rem}
+p{margin:0 0 .75rem;text-wrap:pretty}
 button{font:inherit;color:inherit}
-a{color:var(--accent-deep)}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--accent-deep)}
 
-.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 14px) 20px 10px}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
-.topbar .who{font-size:.78rem;color:var(--ink-2);max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-main{flex:1;padding:6px 20px calc(var(--tab-h) + env(safe-area-inset-bottom) + 28px)}
+.app{position:relative;min-height:100dvh;display:flex;flex-direction:column}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(env(safe-area-inset-top) + 9px) 20px 9px;border-bottom:1px solid var(--line)}
+.brand{flex:none}
+.brand img{display:block;width:75px;height:48px}
+.topbar .who{font-size:.9375rem;color:var(--ink-2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{flex:1;width:100%;max-width:800px;margin:0 auto;padding:14px 20px calc(var(--tab-h) + env(safe-area-inset-bottom) + 32px)}
+main:focus{outline:none}
+main{overflow-wrap:break-word}
 
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.93);backdrop-filter:saturate(1.4) blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar ul{max-width:560px;margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr)}
-.tabbar a{height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--ink-2);font-size:.7rem;font-weight:500}
-.tabbar a[aria-current="page"]{color:var(--accent-deep)}
-.tabbar a[aria-current="page"] .ic{background:var(--soft)}
-.ic{width:42px;height:26px;border-radius:999px;display:grid;place-items:center;transition:background .18s ease}
-.ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabbar a{height:var(--tab-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--ink-2);font-size:min(.9375rem,4.2vw);font-weight:500;line-height:1.2;border-top:3px solid transparent;margin-top:-1px}
+.tabbar a[aria-current="page"]{color:var(--accent);font-weight:700;border-top-color:var(--accent)}
+.ic{display:block}
+.ic svg{display:block;width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rayon);padding:20px}
 .card + .card{margin-top:14px}
-.section{margin:26px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.section{margin:32px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .muted{color:var(--ink-2)}
-.small{font-size:.85rem}
-.center{text-align:center}
+.small{font-size:1.0625rem}
+.card > a.small{padding:9px 0;margin-bottom:-9px}
+.center{text-align:left}
 
-.next{background:linear-gradient(168deg,var(--accent) 0%, var(--accent-deep) 100%);color:#fff;border:0;border-radius:22px;padding:22px;box-shadow:0 14px 30px -18px rgba(14,63,52,.9)}
-.next .when{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
-.next .daynum{font-family:var(--display);font-size:3.1rem;line-height:.85;font-weight:700}
-.next .dayrest{font-size:.92rem;opacity:.92;padding-bottom:4px}
-.next .dayrest strong{display:block;font-weight:600;font-size:1.05rem}
-.next dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
-.next dt{opacity:.72}
+/* Prochaine intervention, ou devis à signer */
+.next{background:var(--accent-deep);color:#fff;border-radius:var(--rayon);padding:22px 20px}
+.next .when{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.next .daynum{font-family:var(--display);font-size:3.25rem;line-height:1;font-weight:700}
+.next .dayrest{line-height:1.4}
+.next .dayrest strong{display:block;font-weight:700;font-size:1.1875rem}
+.next dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 18px}
+.next dt{color:#cfe0f1}
 .next dd{margin:0}
-.next .acts{display:flex;gap:10px;margin-top:18px}
-.next .acts button{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:10px;font-size:.86rem;font-weight:500;cursor:pointer}
-.next .acts button:hover{background:rgba(255,255,255,.22)}
+.next .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.next .acts button{flex:1 1 130px;min-height:48px;background:transparent;border:1px solid #9dbcdb;color:#fff;border-radius:var(--rayon);padding:10px 8px;font-weight:600;cursor:pointer}
+.next .acts button:hover{border-color:#fff}
+.next .acts button[data-go]{background:#fff;border-color:#fff;color:var(--accent-deep)}
 
-.empty{border:1px dashed var(--line);background:#fff;border-radius:22px;padding:24px 20px}
-.empty h2{margin-bottom:8px;font-size:1.25rem}
+.empty{background:var(--soft);border-radius:var(--rayon);padding:24px 20px}
+.empty h2{margin-bottom:8px;font-size:1.375rem}
 
-.shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.shortcut{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:84px;justify-content:space-between}
-.shortcut:hover{border-color:#c3d4cf}
-.shortcut span{font-weight:500;font-size:.92rem}
-.shortcut svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* Raccourcis : une liste, une ligne par action */
+.shortcuts{margin-top:20px;border-top:1px solid var(--line)}
+.shortcut{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:10px 2px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;cursor:pointer}
+.shortcut:hover{color:var(--accent)}
+.shortcut span{font-weight:600}
+.shortcut svg{flex:none;width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
-.visit{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid var(--line)}
+.visit{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.visit:first-child{padding-top:0}
 .visit:last-child{border-bottom:0;padding-bottom:0}
-.visit .date{flex:0 0 52px;text-align:center;border-radius:12px;background:var(--soft);color:var(--accent-deep);padding:7px 0}
-.visit .date b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1}
-.visit .date i{font-style:normal;font-size:.68rem}
-.visit .date.vide{background:#EDF1F0;color:var(--ink-2);font-size:1.3rem;line-height:1.7}
+.visit .date{flex:0 0 56px;text-align:center;border-radius:var(--rayon);background:var(--soft);color:var(--accent-deep);padding:9px 0 7px}
+.visit .date b{display:block;font-family:var(--display);font-size:1.5rem;line-height:1}
+.visit .date i{font-style:normal;font-size:.9375rem;line-height:1.3}
+.visit .date.vide{background:#f1f4f7;color:var(--ink-2)}
+.visit .date.vide b{font-weight:400}
 .visit .body{flex:1;min-width:0}
-.visit h3{margin-bottom:2px}
-.visit .meta{font-size:.85rem;color:var(--ink-2)}
-.visit .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:3px 9px;border-radius:999px;margin-top:7px}
-.tag.ok{background:var(--soft);color:var(--accent-deep)}
+.visit h3{margin-bottom:3px}
+.visit .meta{font-size:1.0625rem;color:var(--ink-2)}
+.visit .meta::first-letter{text-transform:uppercase}
+.visit .acts{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+@media (max-width:32.5em){.visit .acts .btn{flex:1 1 auto;padding-left:14px;padding-right:14px}}
+.tag{display:inline-block;font-size:1rem;font-weight:600;line-height:1.3;padding:4px 9px;border-radius:4px;margin-top:9px}
+.tag.ok{background:var(--vert-soft);color:var(--vert)}
 .tag.wait{background:var(--amber-soft);color:var(--amber)}
-.tag.done{background:#EDF1F0;color:var(--ink-2)}
+.tag.done{background:#f1f4f7;color:var(--ink-2)}
 .tag.off{background:var(--rouge-soft);color:var(--rouge)}
 
-label{display:block;font-size:.85rem;font-weight:500;margin-bottom:6px}
-input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit;color:var(--ink)}
-textarea{min-height:88px;resize:vertical}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,111,92,.15)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.field{margin-bottom:14px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-weight:600;line-height:1.4;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:50px;padding:11px 14px;border:1px solid var(--champ);border-radius:var(--rayon);background:#fff;font:inherit;color:var(--ink)}
+input[readonly]{background:#f1f4f7}
+input::placeholder,textarea::placeholder{color:#5f707f;opacity:1}
+textarea{min-height:104px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--accent);outline-offset:-1px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.next button:focus-visible{outline-color:#fff}
+.field{margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:32.5em){.row:has(#d-mail){grid-template-columns:1fr;gap:0}}
 
-.btn{display:block;width:100%;padding:14px;border-radius:999px;border:0;background:var(--accent);color:#fff;font-weight:600;cursor:pointer;text-align:center;text-decoration:none}
-.btn:hover{background:var(--accent-deep)}
-.btn[disabled]{opacity:.45;cursor:not-allowed}
-.btn.ghost{background:#fff;color:var(--accent-deep);border:1px solid var(--line)}
-.btn.ghost:hover{background:#fff;border-color:var(--accent)}
-.btn.slim{padding:11px;font-size:.9rem;width:auto;display:inline-block;padding-left:18px;padding-right:18px}
-.btn.danger{background:#fff;color:var(--rouge);border:1px solid var(--line)}
+.btn{display:block;width:100%;min-height:50px;padding:12px 22px;border-radius:var(--rayon);border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;line-height:1.4;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.btn[disabled]{background:#e3e9ef;border-color:#e3e9ef;color:#4f5f6d;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--accent);border-color:var(--accent)}
+.btn.ghost:hover{color:var(--accent-deep);border-color:var(--accent-deep)}
+.btn.slim{width:auto;display:inline-block;min-height:46px;padding:10px 18px}
+.btn.danger{background:#fff;color:var(--rouge);border-color:#d9a9a3}
+.btn.danger:hover{border-color:var(--rouge)}
 
-.choices{display:flex;flex-direction:column;gap:10px}
-.choice{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
-.choice:hover{border-color:#c3d4cf}
-.choice[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
-.choice .emo{flex:0 0 28px;font-size:1.35rem;line-height:1.2}
-.choice b{display:block;font-weight:600;font-size:.97rem}
-.choice em{font-style:normal;font-size:.84rem;color:var(--ink-2)}
-.choice[aria-pressed="true"]::after{content:"✓";margin-left:auto;font-weight:700;color:var(--accent-deep)}
+/* Choix des services : des cases à cocher, plusieurs réponses possibles */
+.choices{border:1px solid var(--line);border-radius:var(--rayon);overflow:hidden}
+.choice{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;background:#fff;border:0;border-bottom:1px solid var(--line);padding:16px}
+.choice:last-child{border-bottom:0}
+.choice:hover .case{border-color:var(--accent)}
+.choice[aria-pressed="true"]{background:var(--soft)}
+.choice:focus-visible{outline-offset:-3px}
+.case{flex:none;position:relative;width:24px;height:24px;margin-top:1px;border:2px solid var(--champ);border-radius:4px;background:#fff}
+.choice[aria-pressed="true"] .case{background:var(--accent);border-color:var(--accent)}
+.choice[aria-pressed="true"] .case::after{content:"";position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.choice b{display:block;font-weight:600;line-height:1.4}
+.choice em{display:block;font-style:normal;font-size:1.0625rem;line-height:1.45;color:var(--ink-2)}
 
-.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.slot{padding:11px 6px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.9rem}
-.slot[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent-deep);font-weight:600}
-.lab{font-size:.85rem;font-weight:500;margin-bottom:6px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:.88rem}
-.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);color:var(--accent-deep);font-weight:600}
-.unite{display:flex;align-items:center;gap:10px}
-.unite span{color:var(--ink-2);font-size:.9rem}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.84rem;margin:4px 0 14px}
-.check input{width:auto;margin-top:3px;flex:none}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.lab{font-weight:600;line-height:1.4;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.slot,.opt{min-height:46px;padding:10px 15px;border-radius:var(--rayon);border:1px solid var(--champ);background:#fff;cursor:pointer;line-height:1.35}
+.slot{padding-left:6px;padding-right:6px;white-space:nowrap}
+.slot:hover,.opt:hover{border-color:var(--accent)}
+.slot[aria-pressed="true"],.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
+.unite{display:flex;align-items:center;gap:12px}
+input[type=number]{max-width:220px}
+input[type=date]{max-width:280px}
+.unite span{color:var(--ink-2)}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:1.0625rem;line-height:1.5;margin:6px 0 18px}
+.check input{width:22px;height:22px;min-height:0;margin:1px 0 0;flex:none;accent-color:var(--accent)}
 .req{color:var(--rouge)}
-.sig-pad{display:block;width:100%;height:180px;background:#fff;border:1.5px dashed #b9cbc6;border-radius:14px;touch-action:none;cursor:crosshair}
-.sig-bas{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px}
-.linkbtn{background:none;border:0;padding:4px 0;color:var(--accent-deep);font-weight:600;font-size:.85rem;cursor:pointer;text-decoration:underline}
+.sig-pad{display:block;width:100%;max-width:520px;height:180px;background:#fff;border:1px solid var(--champ);border-radius:var(--rayon);touch-action:none;cursor:crosshair}
+.sig-bas{display:flex;justify-content:space-between;align-items:center;gap:10px;max-width:520px;margin-top:4px}
+.linkbtn{background:none;border:0;min-height:44px;padding:4px 0;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
 
-.steps{display:flex;align-items:center;gap:7px;margin:4px 0 18px}
-.steps i{height:4px;flex:1;border-radius:2px;background:var(--line)}
+.steps{display:flex;align-items:center;gap:5px;margin:4px 0 10px}
+.steps i{height:5px;flex:1;background:var(--line)}
 .steps i.on{background:var(--accent)}
-.stepno{font-size:.8rem;color:var(--ink-2);margin-bottom:5px}
+.stepno{color:var(--ink-2);margin-bottom:14px}
 
-.recap{background:var(--soft);border-radius:16px;padding:16px;margin:16px 0;font-size:.9rem}
-.recap div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
-.recap span:first-child{color:var(--accent-deep);opacity:.75}
-.recap span:last-child{text-align:right;font-weight:500}
-.recap .titre{font-weight:600;color:var(--accent-deep);padding-top:12px}
+.recap{background:var(--soft);border-radius:var(--rayon);padding:16px 18px;margin:20px 0}
+.recap div{display:flex;justify-content:space-between;gap:20px;padding:4px 0;line-height:1.45}
+.recap span:first-child{color:var(--ink-2)}
+.recap span:last-child{text-align:right;font-weight:600}
+.recap .titre{font-weight:700;color:var(--ink);padding-top:14px}
+@media (max-width:32.5em){.recap div:not(.titre){display:grid;grid-template-columns:fit-content(48%) minmax(0,1fr)}}
 
-.doc{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}
-.doc:last-child{border-bottom:0}
-.doc svg{width:19px;height:19px;stroke:var(--accent);fill:none;stroke-width:1.5}
+.doc{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.doc:first-child{padding-top:0}
+.doc:last-child{border-bottom:0;padding-bottom:0}
+.doc svg{flex:none;width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:1.5}
 .doc .body{flex:1;min-width:0}
-.doc b{font-weight:500;font-size:.93rem;display:block}
-.doc a{font-size:.85rem;font-weight:600;text-decoration:none}
+.doc b{font-weight:600;display:block;line-height:1.4}
+.doc a{font-weight:600;padding:10px 0}
 
-.avis{background:var(--amber-soft);color:var(--amber);border-radius:14px;padding:12px 14px;font-size:.85rem;margin:14px 0}
+.avis{background:var(--amber-soft);color:#5c3a00;border-radius:var(--rayon);padding:14px 16px;font-size:1.0625rem;margin:16px 0}
+.avis a{color:inherit}
 .avis.rouge{background:var(--rouge-soft);color:var(--rouge)}
-.liens{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.78rem;margin-top:22px}
-.liens a{color:var(--ink-2);text-decoration:none}
-.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(12px);bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:.88rem;z-index:60;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.backlink{background:none;border:0;padding:0;margin-bottom:14px;color:var(--ink-2);font-size:.88rem;cursor:pointer}
+.liens{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:36px;padding-top:12px;border-top:1px solid var(--line);font-size:1rem}
+.liens a{display:flex;align-items:center;min-height:44px;color:var(--ink-2);text-decoration:none}
+.liens a:hover{color:var(--accent);text-decoration:underline}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--tab-h) + env(safe-area-inset-bottom) + 16px);width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:#fff;padding:14px 20px;border-radius:var(--rayon);z-index:60;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.toast.show{opacity:1}
+.backlink{background:none;border:0;text-align:left;min-height:44px;padding:0;margin-bottom:4px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+
+/* Texte très agrandi sur téléphone : les libellés passent au-dessus des valeurs */
+@media (max-width:19em){
+  .next dl,.row{grid-template-columns:minmax(0,1fr)}
+  .next dt{margin-top:6px}
+  .recap div:not(.titre),.recap span{display:block}
+  .recap span:last-child{text-align:left}
+}
+
+/* Ordinateur : la navigation passe en haut, à côté du logo.
+   47.5em = 760 px : si le visiteur agrandit le texte, la page garde la mise en page du téléphone. */
+@media (min-width:47.5em){
+  body{font-size:1.125rem}
+  h1{font-size:2.125rem}
+  h2{font-size:1.375rem}
+  h3{font-size:1.1875rem}
+  .topbar{height:76px;padding:0 max(24px,calc(50% - 400px))}
+  .brand img{width:84px;height:54px}
+  .topbar .who{max-width:300px;font-size:1rem}
+  .tabbar{position:absolute;top:0;bottom:auto;right:auto;left:calc(max(24px,50% - 400px) + 124px);background:none;border:0;padding:0}
+  .tabbar ul{display:flex;gap:30px}
+  .tabbar a{height:76px;margin:0;font-size:1.0625rem;color:var(--ink);border-top:0;border-bottom:3px solid transparent;padding-top:3px}
+  .tabbar a:hover{color:var(--accent)}
+  .tabbar a[aria-current="page"]{font-weight:500;border-bottom-color:var(--accent)}
+  .ic{display:none}
+  main{max-width:848px;padding:32px 24px 64px}
+  .btn{width:fit-content;min-width:300px}
+  .btn.slim{min-width:0}
+  .card{padding:24px}
+  .next{padding:28px}
+  .next .acts button{flex:0 1 auto;min-width:170px}
+  .empty{padding:28px}
+  .shortcuts{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+  .slots{max-width:480px;grid-template-columns:repeat(3,1fr)}
+  .field > input:not([type=number],[type=date]),.field > textarea,.row{max-width:520px}
+  main p,.check,.avis{max-width:640px}
+  .recap{padding:18px 24px}
+  .recap div{justify-content:flex-start;gap:24px}
+  .recap span:first-child{flex:0 0 270px}
+  .recap span:last-child{text-align:left}
+  .liens{margin-top:48px}
+  .toast{bottom:28px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -181,13 +255,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 <div class="app">
   <header class="topbar">
-    <div class="brand">
-      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3.4 10.6 12 3.5l8.6 7.1v8.2a1.7 1.7 0 0 1-1.7 1.7H5.1a1.7 1.7 0 0 1-1.7-1.7z" fill="var(--accent)"/>
-        <path d="M12 9.2c1.9 1.9 2.9 3.2 2.9 4.5a2.9 2.9 0 0 1-5.8 0c0-1.3 1-2.6 2.9-4.5z" fill="#fff"/>
-      </svg>
-      Domi Clean
-    </div>
+    <div class="brand"><img src="icons/logo.png" width="84" height="54" alt="Domi Clean"></div>
     <div class="who" id="who"></div>
   </header>
 
@@ -205,7 +273,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 <script type="module">
 /* =====================================================================
    1. CONFIGURATION
@@ -225,36 +292,33 @@ const CONFIG = {
   confidentialite: "https://domiclean.github.io/politique-confidentialite.html",
   mentions: "https://domiclean.github.io/mentions-legales.html",
   departements: ["75","77","78","91","92","93","94","95"],
-  // template : alerte « nouvelle demande », même modèle EmailJS que le formulaire de contact du site.
-  // accuse : accusé de réception envoyé au client (modèle à créer, voir LISEZ-MOI) ; vide = pas d'accusé.
-  emailjs: { publicKey:"ceAxgfHqfXrWzhops", service:"service_hwm2hla", template:"template_yayz1yf", accuse:"" },
   backOffice: "https://domiclean.github.io/admin.html#demandes"
 };
 
 /* Les services proposés sont ceux de la grille tarifaire d'admin.html (TARIFS) : mêmes identifiants, mêmes libellés. */
 const CATEGORIES = [
-  { id:"personne",   emo:"🏠", nom:"Services à la personne" },
-  { id:"pro",        emo:"🏢", nom:"Nettoyage professionnel" },
-  { id:"specifique", emo:"✨", nom:"Prestations spécifiques" }
+  { id:"personne",   nom:"Services à la personne" },
+  { id:"pro",        nom:"Nettoyage professionnel" },
+  { id:"specifique", nom:"Prestations spécifiques" }
 ];
 
 const SERVICES = [
-  { id:"menage",       cat:"personne",   emo:"🧽", nom:"Ménage & entretien du domicile",        desc:"Nettoyage complet, dépoussiérage, sanitaires et sols" },
-  { id:"courses",      cat:"personne",   emo:"🛒", nom:"Aide aux courses, RDV & administratif", desc:"Courses, accompagnement aux rendez-vous, courrier et papiers" },
-  { id:"nuit",         cat:"personne",   emo:"🌙", nom:"Présence & assistance de nuit",         desc:"Présence rassurante et sécurité au domicile, la nuit" },
-  { id:"jardin",       cat:"personne",   emo:"🌿", nom:"Espaces verts & jardinage",             desc:"Tonte de pelouse, débroussaillage, taille de haies" },
-  { id:"locaux-jour",  cat:"pro",        emo:"🏢", nom:"Entretien de locaux — journée",         desc:"Bureaux, commerces, cabinets, copropriétés" },
-  { id:"locaux-nuit",  cat:"pro",        emo:"🌃", nom:"Entretien de locaux — nuit",            desc:"Interventions en horaires décalés" },
-  { id:"chantier",     cat:"specifique", emo:"🏗️", nom:"Fin de chantier & nettoyage vitres",    desc:"Remise en état après travaux, vitrerie" },
-  { id:"demenagement", cat:"specifique", emo:"📦", nom:"Après déménagement / vitrines",         desc:"Remise en état fin de bail ou entretien de vitrines" },
+  { id:"menage",       cat:"personne",   nom:"Ménage & entretien du domicile",        desc:"Nettoyage complet, dépoussiérage, sanitaires et sols" },
+  { id:"courses",      cat:"personne",   nom:"Aide aux courses, RDV & administratif", desc:"Courses, accompagnement aux rendez-vous, courrier et papiers" },
+  { id:"nuit",         cat:"personne",   nom:"Présence & assistance de nuit",         desc:"Présence rassurante et sécurité au domicile, la nuit" },
+  { id:"jardin",       cat:"personne",   nom:"Espaces verts & jardinage",             desc:"Tonte de pelouse, débroussaillage, taille de haies" },
+  { id:"locaux-jour",  cat:"pro",        nom:"Entretien de locaux — journée",         desc:"Bureaux, commerces, cabinets, copropriétés" },
+  { id:"locaux-nuit",  cat:"pro",        nom:"Entretien de locaux — nuit",            desc:"Interventions en horaires décalés" },
+  { id:"chantier",     cat:"specifique", nom:"Fin de chantier & nettoyage vitres",    desc:"Remise en état après travaux, vitrerie" },
+  { id:"demenagement", cat:"specifique", nom:"Après déménagement / vitrines",         desc:"Remise en état fin de bail ou entretien de vitrines" },
   // Plus proposés : gardés pour afficher les anciennes demandes.
-  { id:"locaux",        cat:"pro",      emo:"🏢", nom:"Locaux professionnels",  desc:"" },
-  { id:"vitrerie",      cat:"personne", emo:"🪟", nom:"Vitrerie",               desc:"" },
-  { id:"administratif", cat:"personne", emo:"📋", nom:"Aide administrative",    desc:"" },
-  { id:"compagnie",     cat:"personne", emo:"🎲", nom:"Compagnie & activités",  desc:"" },
-  { id:"medical",       cat:"personne", emo:"🏥", nom:"Accompagnement médical", desc:"" },
-  { id:"lever",         cat:"personne", emo:"🌅", nom:"Lever & coucher",        desc:"" },
-  { id:"medicaments",   cat:"personne", emo:"💊", nom:"Prise de médicaments",   desc:"" }
+  { id:"locaux",        cat:"pro",      nom:"Locaux professionnels",  desc:"" },
+  { id:"vitrerie",      cat:"personne", nom:"Vitrerie",               desc:"" },
+  { id:"administratif", cat:"personne", nom:"Aide administrative",    desc:"" },
+  { id:"compagnie",     cat:"personne", nom:"Compagnie & activités",  desc:"" },
+  { id:"medical",       cat:"personne", nom:"Accompagnement médical", desc:"" },
+  { id:"lever",         cat:"personne", nom:"Lever & coucher",        desc:"" },
+  { id:"medicaments",   cat:"personne", nom:"Prise de médicaments",   desc:"" }
 ];
 
 const OFFRES = {
@@ -409,14 +473,16 @@ const store = {
     }));
   },
   async createDemande(d){
-    if (!sb){ const s = demo.read(); s.demandes.unshift({ ...d, id:crypto.randomUUID(), cree_le:new Date().toISOString() }); demo.save(s); return { ok:true }; }
+    // L'identifiant est tiré ici : il sert aussitôt à demander les e-mails au serveur.
+    const id = crypto.randomUUID();
+    if (!sb){ const s = demo.read(); s.demandes.unshift({ ...d, id, cree_le:new Date().toISOString() }); demo.save(s); return { ok:true, id }; }
     const { data:{ user } } = await sb.auth.getUser();
     const { error } = await sb.from("demandes").insert({
-      user_id:user?.id ?? null, email:d.email, nom:d.nom, telephone:d.telephone,
+      id, user_id:user?.id ?? null, email:d.email, nom:d.nom, telephone:d.telephone,
       service:d.service, rythme:d.rythme, date_souhaitee:d.date || null, creneau:d.creneau || null,
       adresse:d.adresse, code_postal:d.cp, precisions:d.precisions, details:d.details, statut:"envoyee"
     });
-    return error ? { ok:false, error:error.message } : { ok:true };
+    return error ? { ok:false, error:error.message } : { ok:true, id };
   },
   // Le client ne modifie jamais une demande directement : la base n'autorise que ces actions.
   async action(nom, id, champsDemo){
@@ -536,7 +602,7 @@ function ecranAccueil(){
   } else if (aValider){
     hero = `<section class="next">
       <h2 style="font-size:1.35rem;margin-bottom:8px">Votre devis est prêt</h2>
-      <p style="opacity:.9;font-size:.92rem;margin-bottom:16px">${esc(nomPrestation(aValider))}${montantDevis(aValider) ? " · " + esc(montantDevis(aValider)) : ""}. Valable 30 jours, sans engagement.</p>
+      <p style="margin-bottom:16px">${esc(nomPrestation(aValider))}${montantDevis(aValider) ? " · " + esc(montantDevis(aValider)) : ""}. Valable 30 jours, sans engagement.</p>
       <div class="acts">
         ${aValider.devis_chemin ? `<button data-doc="${esc(aValider.devis_chemin)}">Lire le devis</button>` : ""}
         <button data-go="#/signer/${aValider.id}">Signer le devis</button>
@@ -545,7 +611,7 @@ function ecranAccueil(){
   } else {
     hero = `<section class="empty">
       <h2>Parlons de votre besoin</h2>
-      <p class="muted small">Un appel gratuit de 30 minutes, puis un devis personnalisé sous 24 h. Sans engagement.</p>
+      <p class="muted small">Un appel gratuit de 30 minutes, puis un devis personnalisé sous 24&nbsp;h. Sans engagement.</p>
       <a class="btn" href="${CONFIG.reservationAppel}" target="_blank" rel="noopener">Réserver l'appel gratuit</a>
       <a class="btn ghost" href="#/demande" style="margin-top:10px">Décrire mon besoin par écrit</a>
     </section>`;
@@ -575,9 +641,8 @@ function ecranAccueil(){
 
 function ligne(d, avecActions = false){
   const dt = d.date ? new Date(d.date + "T00:00:00") : null;
-  const s = svc(d.service);
   return `<article class="visit">
-    <div class="date ${dt ? "" : "vide"}">${dt ? `<b>${dt.getDate()}</b><i>${MOIS[dt.getMonth()]}</i>` : (s?.emo || "🏠")}</div>
+    <div class="date ${dt ? "" : "vide"}">${dt ? `<b>${dt.getDate()}</b><i>${MOIS[dt.getMonth()]}</i>` : "<b>–</b>"}</div>
     <div class="body">
       <h3>${esc(nomPrestation(d))}</h3>
       <div class="meta">${dt ? esc(d.creneau || "horaire à confirmer") : "Date à convenir"}${montantDevis(d) ? " · " + esc(montantDevis(d)) : ""}</div>
@@ -610,23 +675,23 @@ function ecranDemande(){
   let corps = "";
 
   if (b.etape === 1){
-    corps = `<h1>De quoi avez-vous besoin ?</h1>
+    corps = `<h1>De quoi avez-vous besoin&nbsp;?</h1>
       <div class="field" style="margin-top:16px"><div class="lab">Vous êtes</div><div class="opts">
         ${Object.keys(OFFRES).map(c => `<button type="button" class="opt" aria-pressed="${b.client === c}" data-client="${c}">${c}</button>`).join("")}
       </div></div>
-      ${b.client ? `<p class="muted small">Cochez un ou plusieurs services : un seul devis les regroupera.</p>
+      ${b.client ? `<p class="muted small">Cochez un ou plusieurs services&nbsp;: un seul devis les regroupera.</p>
         ${CATEGORIES.map(c => {
           const liste = OFFRES[b.client].map(svc).filter(s => s.cat === c.id);
-          return liste.length ? `<h2 style="margin:18px 0 10px">${c.emo} ${c.nom}</h2><div class="choices">
+          return liste.length ? `<h2 style="margin:18px 0 10px">${c.nom}</h2><div class="choices">
             ${liste.map(s => `<button class="choice" aria-pressed="${b.services.includes(s.id)}" data-svc="${s.id}">
-              <span class="emo">${s.emo}</span><span><b>${s.nom}</b><em>${s.desc}</em></span></button>`).join("")}
+              <span class="case"></span><span><b>${s.nom}</b><em>${s.desc}</em></span></button>`).join("")}
           </div>` : "";
         }).join("")}` : ""}`;
   }
   if (b.etape === 2){
     corps = `<h1>Parlons du besoin</h1>
       <p class="muted small" style="margin-top:8px">Ces réponses nous permettent de chiffrer au plus juste. Les questions marquées <span class="req">*</span> sont nécessaires.</p>
-      ${b.services.map(id => `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:14px">${svc(id).emo} ${esc(svc(id).nom)}</h3>
+      ${b.services.map(id => `<div class="card" style="margin-top:14px"><h3 style="margin-bottom:14px">${esc(svc(id).nom)}</h3>
         ${specifiques(id).map(q => champ(q, (b.rep[id] || {})[q.id], id)).join("")}</div>`).join("")}`;
   }
   if (b.etape === 3){
@@ -635,7 +700,7 @@ function ecranDemande(){
       <div style="margin-top:16px">${communes(b).map(q => champ(q, b.commun[q.id], "_commun")).join("")}</div>`;
   }
   if (b.etape === 4){
-    corps = `<h1>Quand vous arrangerait-il ?</h1>
+    corps = `<h1>Quand vous arrangerait-il&nbsp;?</h1>
       <p class="muted small" style="margin-top:8px">Une préférence suffit. Nous confirmons le créneau exact après l'appel.</p>
       <div class="field" style="margin-top:16px"><label for="d-date">Date souhaitée (facultatif)</label>
         <input type="date" id="d-date" min="${new Date(Date.now() + 2 * 864e5).toISOString().slice(0,10)}" value="${b.date || ""}"></div>
@@ -655,18 +720,18 @@ function ecranDemande(){
         <div class="field"><label for="d-cp">Code postal</label><input id="d-cp" inputmode="numeric" maxlength="5" value="${esc(b.cp || "")}" placeholder="93100"></div>
         <div class="field"><label for="d-adr">Ville</label><input id="d-adr" value="${esc(b.adresse || "")}" placeholder="Montreuil"></div>
       </div>
-      <div class="field"><label for="d-note">Autre chose à nous dire ?</label><textarea id="d-note" placeholder="Contraintes horaires, attentes particulières…">${esc(b.precisions || "")}</textarea></div>
+      <div class="field"><label for="d-note">Autre chose à nous dire&nbsp;?</label><textarea id="d-note" placeholder="Contraintes horaires, attentes particulières…">${esc(b.precisions || "")}</textarea></div>
       ${besoinConsentement(b) ? `<label class="check"><input type="checkbox" id="d-consent"><span>J'accepte que Domi Clean utilise les informations sur la santé et l'autonomie de la personne aidée pour préparer le devis et l'intervention. <a href="${CONFIG.confidentialite}" target="_blank" rel="noopener">Confidentialité</a></span></label>` : ""}
       <div class="recap">
         <div><span>Client</span><span>${esc(b.client)}</span></div>
         <div><span>Souhait</span><span>${b.date ? esc(new Date(b.date + "T00:00:00").toLocaleDateString("fr-FR")) : "à convenir"}${b.creneau ? " · " + esc(b.creneau) : ""}</span></div>
-        ${r.services.map(x => `<div class="titre">${svc(x.id).emo} ${esc(x.nom)}</div>${x.reponses.map(ligneRecap).join("")}`).join("")}
+        ${r.services.map(x => `<div class="titre">${esc(x.nom)}</div>${x.reponses.map(ligneRecap).join("")}`).join("")}
         ${r.commun.length ? `<div class="titre">Sur place</div>${r.commun.map(ligneRecap).join("")}` : ""}
       </div>
-      <p class="muted small">Nous revenons vers vous sous 24 h avec un devis gratuit et sans engagement. Vous pouvez aussi <a href="${CONFIG.reservationAppel}" target="_blank" rel="noopener">réserver directement l'appel de 30 minutes</a>.</p>`;
+      <p class="muted small">Nous revenons vers vous sous 24&nbsp;h avec un devis gratuit et sans engagement. Vous pouvez aussi <a href="${CONFIG.reservationAppel}" target="_blank" rel="noopener">réserver directement l'appel de 30 minutes</a>.</p>`;
   }
 
-  return `${b.etape > 1 ? '<button class="backlink" data-back>← Retour</button>' : ""}
+  return `${b.etape > 1 ? '<button class="backlink" data-back>Retour</button>' : ""}
     ${barre}${corps}
     <div style="margin-top:20px"><button class="btn" data-next ${valide() ? "" : "disabled"}>${b.etape === 5 ? "Envoyer ma demande" : "Continuer"}</button></div>`;
 }
@@ -715,7 +780,7 @@ const sig = { points:0 };
 function ecranSignature(id){
   if (!state.user) return besoinConnexion("Connectez-vous pour signer votre devis.");
   const d = state.demandes.find(x => x.id === id);
-  const retour = `<button class="backlink" data-go="#/suivi">← Mes demandes</button>`;
+  const retour = `<button class="backlink" data-go="#/suivi">Retour à mes demandes</button>`;
   if (!d || d.statut !== "devis_envoye")
     return `${retour}<div class="card"><p class="muted" style="margin:0">Ce devis n'est plus en attente de signature.</p></div>`;
   const pro = d.details?.client === "Professionnel";
@@ -745,7 +810,7 @@ function ecranSignature(id){
     ${pro ? "" : `<div class="avis">Vous disposez de 14 jours après votre signature pour vous rétracter, sans avoir à vous justifier (<a href="${CONFIG.cgv}#devis" target="_blank" rel="noopener">article 3 des CGV</a>).</div>
     <label class="check"><input type="checkbox" id="s-anticipe"><span>${TEXTE_ANTICIPE} <span class="muted">(facultatif)</span></span></label>`}
     <button class="btn" data-signer="${d.id}" disabled>Signer et accepter le devis</button>
-    <p class="muted small center" style="margin-top:12px">Nous enregistrons la date, l'heure, votre adresse e-mail, votre adresse IP et l'empreinte du devis comme preuve de votre accord. Un exemplaire signé vous est ensuite envoyé et rangé dans « Mon compte ».</p>
+    <p class="muted small center" style="margin-top:12px">Nous enregistrons la date, l'heure, votre adresse e-mail, votre adresse IP et l'empreinte du devis comme preuve de votre accord. Un exemplaire signé vous est ensuite envoyé et rangé dans «&nbsp;Mon compte&nbsp;».</p>
     ${liensLegaux()}`;
 }
 
@@ -814,9 +879,9 @@ function ecranCompte(){
     </div>
     <div class="section"><h2>Nous joindre</h2></div>
     <div class="card">
-      <p class="small" style="margin:0 0 12px">Une question, une réclamation ? Réponse sous 24 h, et sous 72 h ouvrées pour une réclamation écrite.</p>
+      <p class="small" style="margin:0 0 12px">Une question, une réclamation&nbsp;? Réponse sous 24&nbsp;h, et sous 72&nbsp;h ouvrées pour une réclamation écrite.</p>
       <a class="btn ghost" href="tel:${CONFIG.telephone.replace(/\s/g, "")}">${esc(CONFIG.telephone)}</a>
-      <a class="small" href="mailto:${esc(CONFIG.email)}" style="display:block;margin-top:12px;text-align:center">${esc(CONFIG.email)}</a>
+      <a class="small" href="mailto:${esc(CONFIG.email)}" style="display:block;margin-top:12px">${esc(CONFIG.email)}</a>
     </div>
     ${liensLegaux()}`;
 }
@@ -921,8 +986,7 @@ document.addEventListener("click", async e => {
     t.disabled = true; t.textContent = "Envoi…";
     const res = await store.createDemande({ ...b, service:b.services[0], rythme:rythmeGlobal(b), details, statut:"envoyee" });
     if (!res.ok){ t.disabled = false; t.textContent = "Envoyer ma demande"; return toast("L'envoi a échoué. Réessayez ou appelez-nous."); }
-    notifierEntreprise({ ...b, details });
-    accuserReception({ ...b, details });
+    signalerAuServeur("demande", res.id);
     state.b = nouvelleDemande();
     await refresh();
     toast("Demande reçue. Devis sous 24 h.");
@@ -963,7 +1027,7 @@ document.addEventListener("click", async e => {
     t.disabled = true; t.textContent = "Signature en cours…";
     const r = await store.signer(d.id, { nom, qualite, signature:exportSignature(), anticipe, texte });
     if (!r.ok){ t.disabled = false; t.textContent = "Signer et accepter le devis"; return toast("Signature impossible : " + r.error); }
-    alerterAcceptation(d, nom, qualite, r.quand, pro, anticipe);
+    signalerAuServeur("signature", d.id);
     await refresh();
     toast("Devis signé. Merci, nous planifions l'intervention.");
     location.hash = "/suivi";
@@ -1009,53 +1073,14 @@ document.addEventListener("input", e => {
 function majContinuer(){ const n = $("[data-next]"); if (n) n.disabled = !valide(); }
 ["input","change"].forEach(ev => document.addEventListener(ev, e => { if (/^s-/.test(e.target.id || "")) majSigner(); }));
 
-function accuserReception(d){
-  if (!window.emailjs || !CONFIG.emailjs.accuse) return;
-  window.emailjs.send(CONFIG.emailjs.service, CONFIG.emailjs.accuse, {
-    to_name:d.nom,
-    to_email:d.email,
-    services:d.details.services.map(s => s.nom).join(", "),
-    souhait:d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("fr-FR") + (d.creneau ? " · " + d.creneau : "") : "date à convenir",
-    espace_url:CONFIG.site + "espace/?email=" + encodeURIComponent(d.email)
-  }, CONFIG.emailjs.publicKey).catch(err => console.error("Accusé de réception :", err));
-}
-
-function notifierEntreprise(d){
-  if (!window.emailjs) return;
-  const puce = x => `• ${x.question} : ${x.reponse}`;
-  const lignes = [
-    "NOUVELLE DEMANDE DE DEVIS (espace client)",
-    `• Client : ${d.details.client}${d.details.societe ? " · " + d.details.societe : ""}`,
-    `• Souhait : ${d.date ? new Date(d.date + "T00:00:00").toLocaleDateString("fr-FR") : "date à convenir"}${d.creneau ? " · " + d.creneau : ""}`,
-    `• Lieu : ${d.cp} ${d.adresse}`,
-    ...d.details.services.flatMap(s => [`▸ ${s.nom}`, ...s.reponses.map(puce)]),
-    ...(d.details.commun.length ? ["▸ Sur place", ...d.details.commun.map(puce)] : []),
-    d.precisions ? `• Précisions : ${d.precisions}` : "",
-    `▸ À traiter : ${CONFIG.backOffice}`
-  ].filter(Boolean);
-  window.emailjs.send(CONFIG.emailjs.service, CONFIG.emailjs.template, {
-    from_name:d.nom, from_prenom:"", from_email:d.email, from_tel:d.telephone,
-    // Les « • » et « ▸ » gardent le message lisible si le modèle EmailJS ignore les retours à la ligne.
-    message:lignes.join("\n")
-  }, CONFIG.emailjs.publicKey).catch(err => console.error("Alerte e-mail :", err));
-}
-
-/* Alerte à l'entreprise dès qu'un client signe son devis. */
-function alerterAcceptation(d, nom, qualite, quand, pro, anticipe){
-  if (!window.emailjs) return;
-  const le = new Date(quand || Date.now()).toLocaleString("fr-FR", { dateStyle:"long", timeStyle:"short" });
-  const lignes = [
-    "DEVIS ACCEPTÉ ET SIGNÉ EN LIGNE",
-    `• Devis : n° ${numeroDevis(d)}${montantDevis(d) ? " · " + montantDevis(d) : ""}`,
-    `• Prestation : ${nomPrestation(d)}`,
-    `• Signé par : ${nom}${qualite ? " (" + qualite + ")" : ""}, le ${le}`,
-    pro ? "" : `• Démarrage avant la fin du délai de rétractation : ${anticipe ? "demandé" : "non demandé, intervention après 14 jours"}`,
-    `▸ À planifier : ${CONFIG.backOffice}`
-  ].filter(Boolean);
-  window.emailjs.send(CONFIG.emailjs.service, CONFIG.emailjs.template, {
-    from_name:nom, from_prenom:"", from_email:state.user?.email || "", from_tel:"",
-    message:lignes.join("\n")
-  }, CONFIG.emailjs.publicKey).catch(err => console.error("Alerte e-mail :", err));
+/* Les e-mails sont préparés et envoyés par la fonction Supabase « envoyer-email »
+   (Brevo), à partir de la demande enregistrée en base : rien de sensible ici.
+   « demande » : alerte à l'entreprise + accusé de réception au client.
+   « signature » : alerte à l'entreprise + confirmation au client. */
+async function signalerAuServeur(type, demandeId){
+  if (!sb || !demandeId) return;
+  const { error } = await sb.functions.invoke("envoyer-email", { body:{ type, demande_id:demandeId } });
+  if (error) console.error("Envoi des e-mails :", error);
 }
 
 document.addEventListener("change", e => {

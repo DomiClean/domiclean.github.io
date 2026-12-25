@@ -6,7 +6,6 @@
   <title>Admin — Domi Clean</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{
@@ -1310,8 +1309,6 @@ document.getElementById("logoutBtn").addEventListener("click", () => sb.auth.sig
 
 <!-- APP LOGIC -->
 <script>
-emailjs.init("ceAxgfHqfXrWzhops");
-
 /* ══ HTML ESCAPING (prevents stored/DOM XSS from untrusted data) ══ */
 function escapeHtml(str) {
   return String(str ?? "").replace(/[&<>"']/g, c => ({
@@ -3083,12 +3080,12 @@ async function saveAndSend() {
     }
 
     // 3. Email au client, avec un lien temporaire : le dossier des PDF est privé.
-    await emailjs.send("service_hwm2hla", "template_bkhdovi", {
-      to_name:    d.client.nom,
-      to_email:   d.client.email,
+    await envoyerDocument({
+      chemin:     path,
       doc_type:   "Devis",
-      doc_num:    d.num,
-      doc_url:    await lienTemporaire(path, DUREE_LIEN_EMAIL),
+      numero:     d.num,
+      to_email:   d.client.email,
+      to_nom:     d.client.nom,
       total:      totalTexte,
       date_label: "Valable jusqu'au",
       date_val:   d.date2Txt
@@ -3300,12 +3297,12 @@ async function resendDevis(f) {
   if (!f.client_email) { toast("Pas d'email pour ce client", "error"); return; }
   if (!f.pdf_url)      { toast("Pas de PDF disponible", "error"); return; }
   try {
-    await emailjs.send("service_hwm2hla", "template_bkhdovi", {
-      to_name:    f.client_nom || "Client",
-      to_email:   f.client_email,
+    await envoyerDocument({
+      chemin:     cheminDevis(f),
       doc_type:   "Devis",
-      doc_num:    f.numero,
-      doc_url:    await lienTemporaire(cheminDevis(f), DUREE_LIEN_EMAIL),
+      numero:     f.numero,
+      to_email:   f.client_email,
+      to_nom:     f.client_nom || "Client",
       total:      texteTotal(normLignes(f.lignes)),
       date_label: "Valable jusqu'au",
       date_val:   fmtDateFr(f.date_validite)
@@ -3380,7 +3377,17 @@ async function enregistrerDansEspaceClient(type, titre, chemin, email, demandeId
 }
 
 /* ══ PDF PRIVÉS ══ Le dossier « documents » n'est pas public : chaque ouverture passe par un lien temporaire. */
-const DUREE_LIEN_EMAIL = 30 * 24 * 3600;
+/* ══ E-MAILS ══ Préparés et envoyés par la fonction Supabase « envoyer-email »
+   (Brevo) : la clé reste sur le serveur et le PDF part en pièce jointe. */
+async function envoyerDocument(o) {
+  const { data, error } = await sb.functions.invoke("envoyer-email", { body: { type: "document", ...o } });
+  if (error) {
+    let detail = error.message || "envoi impossible";
+    try { const r = await error.context.json(); if (r && r.erreur) detail = r.erreur; } catch (e) {}
+    throw new Error(detail);
+  }
+  return data;
+}
 
 function cheminDepuisUrl(url) {
   try { return decodeURIComponent(new URL(url).pathname.split("/documents/")[1] || ""); } catch (e) { return ""; }
@@ -3547,12 +3554,12 @@ async function genererDevisSigne(d, a) {
   demandes.filter(x => x.id === d.id).forEach(x => { x.devis_signe_chemin = chemin; });
   if (demSelection === d.id) renderPanneauDemande();
   try {
-    await emailjs.send("service_hwm2hla", "template_bkhdovi", {
-      to_name:    f.client_nom || d.nom,
-      to_email:   d.email,
+    await envoyerDocument({
+      chemin:     chemin,
       doc_type:   "Devis signé",
-      doc_num:    f.numero,
-      doc_url:    await lienTemporaire(chemin, DUREE_LIEN_EMAIL),
+      numero:     f.numero,
+      to_email:   d.email,
+      to_nom:     f.client_nom || d.nom,
       total:      a.montant_texte || fmtEUR(f.total),
       date_label: "Signé le",
       date_val:   fmtDateHeure(a.accepte_le)
@@ -4241,12 +4248,12 @@ async function saveFacture() {
 
     if (d.client.email) {
       try {
-        await emailjs.send("service_hwm2hla", "template_bkhdovi", {
-          to_name:    d.client.nom,
-          to_email:   d.client.email,
+        await envoyerDocument({
+          chemin:     path,
           doc_type:   "Facture",
-          doc_num:    d.num,
-          doc_url:    await lienTemporaire(path, DUREE_LIEN_EMAIL),
+          numero:     d.num,
+          to_email:   d.client.email,
+          to_nom:     d.client.nom,
           total:      fmtEUR(total),
           date_label: "Échéance de paiement",
           date_val:   d.date2Txt
@@ -4409,12 +4416,12 @@ async function creerAvoir(f) {
 
     if (f.client_email && await showConfirm("Envoyer l'avoir au client ?", `Un e-mail avec l'avoir ${num} part à ${f.client_email}.`, "Envoyer")) {
       try {
-        await emailjs.send("service_hwm2hla", "template_bkhdovi", {
-          to_name:    f.client_nom || "Client",
-          to_email:   f.client_email,
+        await envoyerDocument({
+          chemin:     path,
           doc_type:   "Avoir",
-          doc_num:    num,
-          doc_url:    await lienTemporaire(path, DUREE_LIEN_EMAIL),
+          numero:     num,
+          to_email:   f.client_email,
+          to_nom:     f.client_nom || "Client",
           total:      fmtEUR(total),
           date_label: "Facture annulée",
           date_val:   f.numero

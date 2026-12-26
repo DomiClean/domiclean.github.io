@@ -278,6 +278,37 @@ sup { font-size: .68em; line-height: 0; }
   .js .sommaire summary::-webkit-details-marker { display: none; }
 }
 
+/* ---------- Fond du site ----------
+   fond.webp : l'image entière, fixe derrière la page sur ordinateur. Le contenu est posé
+   sur une feuille blanche pour rester lisible, et un voile blanc protège les titres du haut.
+   fond-haut.webp et fond-bas.webp : deux morceaux de la même image, pour tablette et téléphone. */
+.infos, .pied { background: var(--blanc); }
+@media screen and (min-width: 62.5625em) {
+  body::before {
+    content: ""; position: fixed; z-index: -1; inset: 0;
+    background: #f3f8fc url("fond.webp") center / cover no-repeat;
+  }
+  .accueil, .titre-page { position: relative; background: none; }
+  .accueil::before, .titre-page::before {
+    content: ""; position: absolute; z-index: -1; inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) calc(50% - 760px), rgba(255, 255, 255, .88) calc(50% - 580px), rgba(255, 255, 255, .88) calc(50% + 130px), rgba(255, 255, 255, 0) calc(50% + 290px));
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 76px), transparent);
+    mask-image: linear-gradient(#000 calc(100% - 76px), transparent);
+  }
+  main > :not(.accueil, .titre-page) { max-width: 1216px; margin-left: auto; margin-right: auto; }
+  main > :not(.accueil, .titre-page, .nous, .contact) { background: var(--blanc); }
+}
+/* Dès que la place le permet, l'image reste visible de chaque côté de la feuille. */
+@media screen and (min-width: 70em) {
+  .conteneur { max-width: 1216px; padding: 0 48px; }
+  main > :not(.accueil, .titre-page) { width: calc(100% - 48px); }
+  main > :not(.accueil, .titre-page) > .conteneur { padding-left: clamp(24px, calc(50% - 560px), 48px); padding-right: clamp(24px, calc(50% - 560px), 48px); }
+  main > :is(.accueil, .titre-page) + * { border-radius: var(--rayon) var(--rayon) 0 0; }
+}
+@media screen and (max-width: 62.5em) {
+  .accueil { background: url("fond-haut.webp") left top / min(100%, 480px) auto no-repeat, url("fond-bas.webp") right bottom / 100% auto no-repeat, #f8fbfd; }
+  .titre-page { background: url("fond-haut.webp") left top / min(100%, 480px) auto no-repeat, #f8fbfd; }
+}
 /* ---------- Tablette ----------
    Largeurs en em : quand le visiteur agrandit le texte dans son navigateur, la page passe
    d'elle-même à la mise en page du téléphone. 62.5em = 1000 px, 40em = 640 px. */
@@ -321,7 +352,8 @@ sup { font-size: .68em; line-height: 0; }
   .menu .menu-tel { display: block; padding-top: 16px; line-height: 1.5; color: var(--encre-2); }
   .menu-tel a { display: inline-flex; align-items: center; min-height: 44px; color: var(--encre); font-size: 1.375rem; font-weight: 700; text-decoration: none; }
 
-  .accueil .conteneur { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 48px; padding-bottom: 56px; }
+  .accueil .conteneur { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 132px; padding-bottom: 130px; }
+  .titre-page .conteneur { padding-top: 128px; }
   .groupe, .reserver .conteneur, .questions .conteneur, .article section, .legal .conteneur { grid-template-columns: minmax(0, 1fr); }
   .groupe-titre { padding-bottom: 6px; }
   .tarifs-notes { margin-left: 0; }
@@ -363,7 +395,8 @@ sup { font-size: .68em; line-height: 0; }
   .avec-barre .menu .bouton { display: none; }
   .bloc { padding: 60px 0; }
   .bloc-suite { padding-top: 0; }
-  .accueil .conteneur { gap: 32px; padding-top: 36px; padding-bottom: 44px; }
+  .accueil, .titre-page { background-size: min(100%, 400px) auto, 100% auto; }
+  .accueil .conteneur { gap: 32px; padding-top: 104px; padding-bottom: 116px; }
   .accueil-texte > p, .titre-page p { font-size: 1.125rem; margin-top: 16px; }
   .nous p { font-size: 1.125rem; }
   .faits { margin: 20px 0 16px; }
@@ -386,7 +419,7 @@ sup { font-size: .68em; line-height: 0; }
   .questions summary { font-size: 1.125rem; min-height: 60px; }
   .formulaire .rangee { grid-template-columns: minmax(0, 1fr); }
   .formulaire .bouton { width: 100%; }
-  .titre-page .conteneur { padding-top: 36px; padding-bottom: 36px; }
+  .titre-page .conteneur { padding-top: 104px; padding-bottom: 36px; }
   .titre-page .date { font-size: 1.0625rem; margin-top: 10px; }
   .article { padding: 40px 0 60px; }
   .article section + section { margin-top: 36px; }
@@ -426,7 +459,7 @@ sup { font-size: .68em; line-height: 0; }
   body { font-size: 11pt; line-height: 1.45; color: #000; }
   .infos, .entete, .barre, .sommaire, .evitement, .reserver, .formulaire, .pied, .bouton { display: none !important; }
   .titre-page, .accueil, .nous, .contact { background: none; color: #000; }
-  .titre-page .conteneur, .legal .conteneur, .bloc, .article { padding: 0 0 10mm; }
+  .accueil .conteneur, .titre-page .conteneur, .legal .conteneur, .bloc, .article { padding: 0 0 10mm; }
   .legal .conteneur, .article section, .groupe, .etapes, .nous .conteneur { display: block; }
   .conteneur { max-width: none; padding: 0; }
   h1 { font-size: 22pt; }
